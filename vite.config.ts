@@ -2,7 +2,9 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // GitHub Pages (`vite build --mode pages`) sert le site sous /obd-logger/ ; en local on reste à la racine.
+  base: mode === 'pages' ? '/obd-logger/' : '/',
   plugins: [
     VitePWA({
       // Le SW est mis à jour sur demande de l'utilisateur (bannière dans l'UI),
@@ -52,4 +54,4 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
   },
-});
+}));

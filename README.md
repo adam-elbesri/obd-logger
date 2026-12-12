@@ -16,6 +16,12 @@ npm test                         # tests unitaires (Vitest)
 
 Web Bluetooth exige un contexte sécurisé : `http://localhost` (ou `http://127.0.0.1`) suffit, pas besoin d'HTTPS en local.
 
+## Version en ligne (Android)
+
+L'app est publiée automatiquement sur **https://adam-elbesri.github.io/obd-logger/** à chaque push sur `main` (GitHub Actions → GitHub Pages, build avec `npm run build:pages`).
+Sur Android : ouvrir l'URL dans **Chrome**, menu ⋮ → *Installer l'application*. Autoriser « Appareils à proximité » (et activer la localisation si le dongle n'apparaît pas). Garder l'app au premier plan pendant l'enregistrement.
+**iOS n'est pas pris en charge** : Safari (et tous les navigateurs iOS) n'implémentent pas Web Bluetooth. Le navigateur tiers Bluefy peut dépanner, sans garantie.
+
 ## Activer Web Bluetooth sous Ubuntu
 
 1. **Flag Chrome** : ouvrir `chrome://flags/#enable-experimental-web-platform-features`, le passer à **Enabled**, relancer le navigateur.
